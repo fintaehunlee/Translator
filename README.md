@@ -1,0 +1,2 @@
+# Translator
+Finnish - Korean translation 
