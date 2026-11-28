@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="통역">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#dff0ff">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEVElEQVR42u3dPW4UMRiHccfaUyCatNCmQaLlFtAgcSoEDcdIi0RDS50GcQ6KoChis5uZ2fHX698jKnY8YM+z/9fj+dirV1/eJ+ApsiEAOUAOkAPkADlADpAD5AA5QA6AHOH4+fKOHJAcWB8bhcKDHCCH2QY5iEIOFI8NctCFHDwgB8ghNu7qJAo5cJKDIQg2k1i4k5vf15JjJJYcsJr/kOTo0Y9yJyOr/JMcE0XI2t2SYxY/NuyQHFP4sW1XzeYcvz5+6/nAvP76IcYU5BLDrmq+gqFzIXoWZZsfF2ZPJTkG1aIrRdb6cXlVOtBiVUc6KTcpwLWVMGYE7lGDshJ+ECtHSJM5R2aGPtaTY57gDd/TbLz0t4Ycs5lRrddnJhw3v6/v/5S4B8DyeRp3cf2xEyWu1WWxMVzfT0XFmQhpKcfMZlQegWcP/46KKCtplHsHVx31hy0vmXZksdF/eGwLg8sjRHIEv6vjkuZZbDiZlxwgB8iB3uUw4Yg9JpID5AA5QA6QA+RA8vKWtOxO7lVng63aJo8mlD6nP3OD/7M7b9V2lOdsxy4r5wexz0/NOXp5KOjUNq3akgNoKsfyr+bxlq3akgMgB8gBciCQHMsXmo63bNWWHEAHciz5ap7aplVbcvTiR5+fJhfeKhfmYFdlwyygdSFH8i45ZQXkADlADpADIAfqyOGOmNhj4tch//Hnzdtd9nNb5r/37tM1OYYUogK3n+/qi3KgxXDci1JBkR1+b2WsRfShtahcbrLAGJrH5abTX2rqPzziaVEhQrLAECFl5ej55H4GMwr5kWMv/sxjRgk/smrCjxpyWE1Prq0M4cecsbFveOSQV55mNmNHP7Irk0iVf648tVscExtpp5Wx7OYGtEmO+hEiNnYMj1zt/igpktwJtqTKeFSOHA1mM7cOaRp5+bzcK4KL3tyQ5lvwyG7vRoSyQgsPNTFjVjm2TTiYITmYYc5BC3KMa8aLH9/T1iX5Vm0nkqOVGf8dnsd/+eyhatU2yJxj4Wy0KzM6/3SiCWnD63NLjsGpbVq1nUgO00+nsj2asfyrebxlq7azyCEzZj+VfXI2SgtlRWCQgxnkiGfG8oWm4y1btY0z53iYcAgMyRHzNR6ntmnVNo4c/WfG+WPQ56cpwENNaainy4Ndld38XJM3GO/8ZW3V1qsmQQ6QA+QAOUAOkCN5/7cxkRwgB8gBcph2jP+qSUgO4RFzHCQHJpNDeOwyAtno6LuyAnJMHx479jobKf2dt6zM48fuPc1GTR/T5Hef349dyJejl1M/K8l65LmVaBFSQfTDzMtEgypSLf8O1pjTOL/VUrksehyyzbgP4aLl85FcrKwUOVr60fnZEzmcXZMjih81Kws5lBhyKDHkmMGPapWFHEoMOZQYckziR53KQg4lhhxKDDnmiZAKlYUcIoQc/CDHVCWmdGUhhwghBz/IAXKAHCAHyAFygBwgB8gBkAPkADlQkr9bD/8vlHnxyQAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEVElEQVR42u3dPW4UMRiHccfaUyCatNCmQaLlFtAgcSoEDcdIi0RDS50GcQ6KoChis5uZ2fHX698jKnY8YM+z/9fj+dirV1/eJ+ApsiEAOUAOkAPkADlADpAD5AA5QA6AHOH4+fKOHJAcWB8bhcKDHCCH2QY5iEIOFI8NctCFHDwgB8ghNu7qJAo5cJKDIQg2k1i4k5vf15JjJJYcsJr/kOTo0Y9yJyOr/JMcE0XI2t2SYxY/NuyQHFP4sW1XzeYcvz5+6/nAvP76IcYU5BLDrmq+gqFzIXoWZZsfF2ZPJTkG1aIrRdb6cXlVOtBiVUc6KTcpwLWVMGYE7lGDshJ+ECtHSJM5R2aGPtaTY57gDd/TbLz0t4Ycs5lRrddnJhw3v6/v/5S4B8DyeRp3cf2xEyWu1WWxMVzfT0XFmQhpKcfMZlQegWcP/46KKCtplHsHVx31hy0vmXZksdF/eGwLg8sjRHIEv6vjkuZZbDiZlxwgB8iB3uUw4Yg9JpID5AA5QA6QA+RA8vKWtOxO7lVng63aJo8mlD6nP3OD/7M7b9V2lOdsxy4r5wexz0/NOXp5KOjUNq3akgNoKsfyr+bxlq3akgMgB8gBciCQHMsXmo63bNWWHEAHciz5ap7aplVbcvTiR5+fJhfeKhfmYFdlwyygdSFH8i45ZQXkADlADpADIAfqyOGOmNhj4tch//Hnzdtd9nNb5r/37tM1OYYUogK3n+/qi3KgxXDci1JBkR1+b2WsRfShtahcbrLAGJrH5abTX2rqPzziaVEhQrLAECFl5ej55H4GMwr5kWMv/sxjRgk/smrCjxpyWE1Prq0M4cecsbFveOSQV55mNmNHP7Irk0iVf648tVscExtpp5Wx7OYGtEmO+hEiNnYMj1zt/igpktwJtqTKeFSOHA1mM7cOaRp5+bzcK4KL3tyQ5lvwyG7vRoSyQgsPNTFjVjm2TTiYITmYYc5BC3KMa8aLH9/T1iX5Vm0nkqOVGf8dnsd/+eyhatU2yJxj4Wy0KzM6/3SiCWnD63NLjsGpbVq1nUgO00+nsj2asfyrebxlq7azyCEzZj+VfXI2SgtlRWCQgxnkiGfG8oWm4y1btY0z53iYcAgMyRHzNR6ntmnVNo4c/WfG+WPQ56cpwENNaainy4Ndld38XJM3GO/8ZW3V1qsmQQ6QA+QAOUAOkCN5/7cxkRwgB8gBcph2jP+qSUgO4RFzHCQHJpNDeOwyAtno6LuyAnJMHx479jobKf2dt6zM48fuPc1GTR/T5Hef349dyJejl1M/K8l65LmVaBFSQfTDzMtEgypSLf8O1pjTOL/VUrksehyyzbgP4aLl85FcrKwUOVr60fnZEzmcXZMjih81Kws5lBhyKDHkmMGPapWFHEoMOZQYckziR53KQg4lhhxKDDnmiZAKlYUcIoQc/CDHVCWmdGUhhwghBz/IAXKAHCAHyAFygBwgB8gBkAPkADlQkr9bD/8vlHnxyQAAAABJRU5ErkJggg==">
+<title>핀-한 통역</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE cosy, bright, festive — a Lapland Christmas card
+   IDEA a snowy winter morning where two languages chat
+   PICTURE pastel aurora banner with pines; tree + reindeer scene when empty
+   COLOUR snow white / Christmas red / pine green / gold star
+   TYPE Jua for headings & buttons, Gowun Dodum for reading */
+:root{color-scheme:light;--bg:#f6fbff;--ink:#2b3a4a;--mute:#7a8a99;--line:#dbe7f2;
+ --red:#e5383b;--redD:#b3202a;--pine:#2a9d5c;--pineD:#1d7444;--gold:#f6b93b;--goldD:#d18e0b;--ice:#e8f4ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(#eaf5ff,#f6fbff 40%,#fff);color:var(--ink);
+ font:17px/1.5 "Gowun Dodum",-apple-system,system-ui,sans-serif;
+ padding:0 0 env(safe-area-inset-bottom);display:flex;flex-direction:column;overflow:hidden}
+.j{font-family:Jua,"Gowun Dodum",system-ui,sans-serif;font-weight:400}
+button{font:inherit;font-family:Jua,system-ui,sans-serif;color:inherit;cursor:pointer;border:2px solid var(--line);border-bottom-width:4px;
+ background:#fff;border-radius:16px;min-height:44px;padding:0 14px}
+button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* snow */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow i{position:absolute;top:-12px;color:#fff;text-shadow:0 0 3px #9cc3e6;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(360deg)}}
+
+/* banner */
+header{position:relative;z-index:1;height:calc(112px + env(safe-area-inset-top));flex:none}
+header svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:absolute;left:0;right:0;top:env(safe-area-inset-top);display:flex;align-items:center;gap:8px;padding:10px 14px}
+.bar h1{flex:1;margin:0;font-size:23px;color:#1f3550;text-shadow:0 2px 0 #fff}
+.bar h1 small{display:block;font:700 15px "Mountains of Christmas",cursive;color:var(--red);text-shadow:none;letter-spacing:.5px}
+.icon{width:44px;padding:0;display:grid;place-items:center;color:#4a6683;background:#ffffffd9;border-color:#ffffff}
+.icon svg{width:22px;height:22px}
+
+#log{position:relative;z-index:1;flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.turn{display:flex;flex-direction:column;gap:6px;max-width:88%}
+.turn.fi{align-self:flex-start}.turn.ko{align-self:flex-end;align-items:flex-end}
+.who{font-family:Jua,sans-serif;font-size:14px;color:var(--mute);padding:0 6px}
+.bub{border:2px solid var(--line);border-radius:20px;padding:10px 14px;background:#fff}
+.fi .bub{border-top-left-radius:6px}.ko .bub{border-top-right-radius:6px}
+.bub.src{color:var(--mute);font-size:15px}
+.bub.dst{display:flex;gap:10px;align-items:flex-start;font-family:Jua,sans-serif;font-size:21px;line-height:1.4;border-bottom-width:4px}
+.fi .dst{border-color:var(--red);background:#fff2f2;color:#7c1d22}
+.ko .dst{border-color:var(--pine);background:#effaf3;color:#164f31}
+.dst span{flex:1}
+.say{border:0;min-height:32px;width:32px;padding:0;border-radius:10px;display:grid;place-items:center;flex:none;background:#ffffffaa}
+.fi .say{color:var(--red)}.ko .say{color:var(--pine)}
+.say svg{width:22px;height:22px}
+.dots{display:inline-flex;gap:6px;padding:6px 0}
+.dots i{font-style:normal;font-size:14px;animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{40%{transform:translateY(-5px) rotate(30deg)}}
+
+.empty{margin:auto;text-align:center;max-width:320px;color:var(--mute)}
+.empty svg{width:100%;max-width:300px;height:auto;margin-bottom:6px}
+.empty b{display:block;color:var(--ink);font-family:Jua,sans-serif;font-weight:400;font-size:24px;margin-bottom:4px}
+
+#live,#err{position:relative;z-index:1}
+#live:not(:empty){margin:0 16px 8px;padding:10px 14px;border-radius:16px;background:#ffffffcc;border:2px dashed var(--line);color:var(--mute)}
+#err:not(:empty){margin:0 16px 8px;padding:10px 14px;border-radius:14px;background:#ffe9e9;color:var(--redD);font-size:15px}
+
+footer{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 16px 18px;
+ background:#fff;border-top:2px solid var(--line);border-radius:26px 26px 0 0;box-shadow:0 -6px 20px #9cc3e633}
+.mic{min-height:88px;border:0;border-radius:20px;color:#fff;font-size:20px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:2px;position:relative;overflow:visible}
+.mic small{font-size:14px;opacity:.95}
+.mic.fi{background:var(--red);box-shadow:0 5px 0 var(--redD)}
+.mic.ko{background:var(--pine);box-shadow:0 5px 0 var(--pineD)}
+.mic:active{transform:translateY(5px);box-shadow:none;margin:0}
+.mic.on{background:var(--gold)!important;box-shadow:0 5px 0 var(--goldD)!important;color:#4a3000}
+.mic .hat{position:absolute;top:-16px;right:10px;width:40px;transform:rotate(14deg)}
+.mic .bell{position:absolute;top:-14px;right:12px;width:30px}
+.wave{display:none;gap:4px;height:20px;align-items:center}
+.mic.on .wave{display:flex}.mic.on .lbl{display:none}
+.wave i{width:5px;height:100%;background:#4a3000;border-radius:3px;animation:w .9s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}
+@keyframes w{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#snow,.wave i,.dots i{animation:none!important;display:none}}
+
+dialog{background:#fff;color:var(--ink);border:0;border-radius:24px;width:min(92vw,440px);padding:22px;box-shadow:0 10px 40px #2b3a4a33}
+dialog::backdrop{background:#1f355088}
+dialog h2{margin:0 0 6px;font-family:Jua,sans-serif;font-weight:400;font-size:24px}
+label{display:block;margin:14px 0 6px;color:var(--mute);font-size:15px;font-family:Jua,sans-serif}
+input[type=password]{width:100%;font:16px "Gowun Dodum",system-ui;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--ice);color:var(--ink)}
+input:focus{outline:none;border-color:var(--pine)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{font-size:16px}
+.seg button[aria-pressed=true]{border-color:var(--pine);color:var(--pine);background:#effaf3}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.toggle label{margin:0;color:var(--ink);font-size:17px}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none;transition:.2s;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0003}
+.sw:checked{background:var(--pine)}.sw:checked::after{left:23px}
+.save{width:100%;margin-top:20px;min-height:54px;border:0;background:var(--red);box-shadow:0 4px 0 var(--redD);color:#fff;font-size:19px}
+.invite{margin-top:18px;padding:14px;border-radius:18px;background:#fff6e0;border:2px dashed var(--gold)}
+.invite label{margin-top:0;color:#8a5a00}
+.invite input{background:#fff}
+.inv{width:100%;margin-top:10px;min-height:48px;border:0;background:var(--gold);box-shadow:0 4px 0 var(--goldD);color:#4a3000;font-size:17px}
+#toast{position:fixed;left:50%;top:calc(20px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:var(--pine);color:#fff;
+ font-family:Jua,sans-serif;font-size:18px;padding:12px 20px;border-radius:18px;box-shadow:0 4px 0 var(--pineD);display:none;text-align:center}
+.start{margin-top:16px;border:0;background:var(--red);box-shadow:0 4px 0 var(--redD);color:#fff;font-size:17px;min-height:48px}
+.hint{font-size:13px;color:var(--mute);margin-top:6px;font-family:"Gowun Dodum",sans-serif}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header>
+ <svg class="sky" viewBox="0 0 400 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#eef7ff"/></linearGradient>
+   <linearGradient id="au1" x1="0" x2="1"><stop offset="0" stop-color="#5ee0a6" stop-opacity="0"/><stop offset=".35" stop-color="#5ee0a6" stop-opacity=".7"/><stop offset=".7" stop-color="#7fd3ff" stop-opacity=".6"/><stop offset="1" stop-color="#c79bff" stop-opacity="0"/></linearGradient>
+   <linearGradient id="au2" x1="0" x2="1"><stop offset="0" stop-color="#ff9ed2" stop-opacity="0"/><stop offset=".5" stop-color="#c79bff" stop-opacity=".55"/><stop offset="1" stop-color="#5ee0a6" stop-opacity="0"/></linearGradient>
+   <filter id="bl"><feGaussianBlur stdDeviation="4"/></filter>
+   <g id="pine"><path d="M0-34L-11-14h6L-14 2h8L-17 18h34L6 2h8L5-14h6z" fill="#2a9d5c"/><path d="M0-34L-11-14h6L-14 2h8L-17 18H0z" fill="#238a50"/><rect x="-3" y="18" width="6" height="6" fill="#8a5a3b"/><path d="M-9-12h18M-12 4h24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></g>
+  </defs>
+  <rect width="400" height="112" fill="url(#sk)"/>
+  <path d="M-10 40C60 10 120 55 200 30S330 5 410 34" stroke="url(#au1)" stroke-width="22" fill="none" filter="url(#bl)"/>
+  <path d="M-10 58C80 34 150 66 230 46S350 30 410 50" stroke="url(#au2)" stroke-width="14" fill="none" filter="url(#bl)"/>
+  <g fill="#fff"><circle cx="40" cy="20" r="1.6"/><circle cx="150" cy="14" r="1.2"/><circle cx="260" cy="22" r="1.5"/><circle cx="350" cy="12" r="1.2"/><circle cx="310" cy="60" r="1"/></g>
+  <use href="#pine" x="22" y="84" transform="scale(1)"/><use href="#pine" x="48" y="92"/>
+  <use href="#pine" x="356" y="86"/><use href="#pine" x="382" y="92"/>
+  <path d="M0 98C60 88 120 102 200 96S330 86 400 96V112H0z" fill="#fff"/>
+  <path d="M0 104C80 98 160 108 240 102S350 98 400 104" stroke="#d6e8f7" stroke-width="2" fill="none"/>
+ </svg>
+ <div class="bar">
+  <h1 class="j"><small>Hyvää joulua!</small>핀란드어 ⇄ 한국어</h1>
+  <button class="icon" id="clear" aria-label="기록 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  <button class="icon" id="openSet" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+ </div>
+</header>
+
+<div id="log">
+ <div class="empty" id="empty">
+  <svg viewBox="0 0 300 210" aria-hidden="true">
+   <ellipse cx="150" cy="196" rx="140" ry="14" fill="#fff"/>
+   <ellipse cx="150" cy="198" rx="120" ry="7" fill="#e3effa"/>
+   <!-- tree -->
+   <g transform="translate(70 0)">
+    <path d="M0 62L-30 108h14L-38 146h16L-46 186h92L22 146h16L16 108h14z" fill="#2a9d5c"/>
+    <path d="M0 62L-30 108h14L-38 146h16L-46 186H0z" fill="#238a50"/>
+    <rect x="-7" y="186" width="14" height="10" rx="2" fill="#8a5a3b"/>
+    <path d="M-22 120q22 10 44-2M-30 158q30 12 60-2" stroke="#f6b93b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="-14" cy="132" r="5" fill="#e5383b"/><circle cx="16" cy="134" r="5" fill="#4aa8ff"/><circle cx="-4" cy="104" r="4.5" fill="#f6b93b"/>
+    <circle cx="-26" cy="172" r="5.5" fill="#f6b93b"/><circle cx="6" cy="170" r="5.5" fill="#e5383b"/><circle cx="30" cy="174" r="5" fill="#c79bff"/>
+    <path d="M0 44l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z" fill="#f6b93b" stroke="#d18e0b" stroke-width="1.5" stroke-linejoin="round"/>
+   </g>
+   <!-- gifts -->
+   <rect x="106" y="172" width="24" height="20" rx="3" fill="#e5383b"/><rect x="115" y="172" width="6" height="20" fill="#fff"/><path d="M118 172c-8-10-14-2-6 0M118 172c8-10 14-2 6 0" stroke="#fff" stroke-width="3" fill="none"/>
+   <!-- reindeer -->
+   <g transform="translate(212 0)">
+    <path d="M-18 106c-6-12-2-24-10-30M-24 92l-12-6M-22 84l-6-12M8 106c6-12 2-24 10-30M14 92l12-6M12 84l6-12" stroke="#7a4a26" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="-2" cy="160" rx="38" ry="22" fill="#b07445"/>
+    <ellipse cx="-2" cy="166" rx="22" ry="12" fill="#e8c39a"/>
+    <rect x="-30" y="168" width="9" height="26" rx="4" fill="#9a6339"/><rect x="-12" y="172" width="9" height="22" rx="4" fill="#b07445"/>
+    <rect x="10" y="172" width="9" height="22" rx="4" fill="#b07445"/><rect x="24" y="168" width="9" height="26" rx="4" fill="#9a6339"/>
+    <path d="M-14 150c-4-16-6-24-4-32h22c4 8 2 18-2 32z" fill="#b07445"/>
+    <ellipse cx="-24" cy="112" rx="10" ry="5" fill="#9a6339" transform="rotate(-25 -24 112)"/><ellipse cx="14" cy="112" rx="10" ry="5" fill="#9a6339" transform="rotate(25 14 112)"/>
+    <ellipse cx="-5" cy="122" rx="20" ry="18" fill="#b07445"/>
+    <ellipse cx="-5" cy="132" rx="13" ry="9" fill="#e8c39a"/>
+    <circle cx="-13" cy="117" r="3.2" fill="#2b3a4a"/><circle cx="3" cy="117" r="3.2" fill="#2b3a4a"/>
+    <circle cx="-12" cy="116" r="1" fill="#fff"/><circle cx="4" cy="116" r="1" fill="#fff"/>
+    <circle cx="-5" cy="130" r="7" fill="#e5383b"/><circle cx="-7" cy="128" r="2" fill="#fff" opacity=".7"/>
+    <path d="M-24 146h36" stroke="#e5383b" stroke-width="6" stroke-linecap="round"/><circle cx="-6" cy="152" r="4" fill="#f6b93b"/>
+   </g>
+   <!-- bubbles -->
+   <g transform="translate(120 18)"><rect width="64" height="34" rx="14" fill="#e5383b"/><path d="M14 32l-4 12 14-12z" fill="#e5383b"/><text x="32" y="23" text-anchor="middle" font-family="Mountains of Christmas,cursive" font-weight="700" font-size="20" fill="#fff">Moi!</text></g>
+   <g transform="translate(196 36)"><rect width="64" height="34" rx="14" fill="#2a9d5c"/><path d="M14 32l0 12 12-12z" fill="#2a9d5c"/><text x="32" y="23" text-anchor="middle" font-family="Jua,sans-serif" font-size="18" fill="#fff">안녕!</text></g>
+  </svg>
+  <b>메리 크리스마스!</b>
+  말하는 사람의 언어 버튼을 누르고 말하세요.<br>쉼이 생길 때마다 바로 번역돼요.
+ </div>
+</div>
+<div id="live"></div>
+<div id="err"></div>
+<footer>
+ <button class="mic fi" id="micFi">
+  <svg class="hat" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 26C8 10 20 2 32 6c4 2 4 10 2 14L30 26z" fill="#c1121f"/><rect x="0" y="24" width="34" height="9" rx="4.5" fill="#fff"/><circle cx="34" cy="20" r="5" fill="#fff"/></svg>
+  <span class="lbl">🇫🇮 Suomi</span><span class="wave"><i></i><i></i><i></i><i></i></span><small id="subFi">→ 한국어</small></button>
+ <button class="mic ko" id="micKo">
+  <svg class="bell" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4c-6 0-9 5-9 11v5l-3 4h24l-3-4v-5c0-6-3-11-9-11z" fill="#f6b93b" stroke="#d18e0b" stroke-width="1.5"/><circle cx="15" cy="26" r="3" fill="#d18e0b"/><path d="M11 3c2 2 6 2 8 0" stroke="#e5383b" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+  <span class="lbl">🇰🇷 한국어</span><span class="wave"><i></i><i></i><i></i><i></i></span><small id="subKo">→ Suomi</small></button>
+</footer>
+
+<dialog id="set">
+ <form method="dialog">
+  <h2>설정 ❄️</h2>
+  <label for="key">Claude API 키</label>
+  <input id="key" type="password" autocomplete="off" placeholder="sk-ant-...">
+  <div class="hint">이 휴대폰에만 저장돼요.</div>
+  <label>번역 속도</label>
+  <div class="seg" id="speed">
+   <button type="button" data-v="650">빠르게</button>
+   <button type="button" data-v="900">보통</button>
+   <button type="button" data-v="1400">문장 단위</button>
+  </div>
+  <div class="hint">빠를수록 일찍 번역되고, 문장 단위는 덜 끊겨요.</div>
+  <div class="toggle"><label for="speak">번역 자동으로 읽어주기<div class="hint">이어폰을 쓰면 좋아요</div></label><input id="speak" class="sw" type="checkbox"></div>
+  <div class="invite">
+   <label for="invKey">🎁 가족 초대 링크</label>
+   <input id="invKey" type="password" autocomplete="off" placeholder="가족용 키 (비우면 내 키 사용)">
+   <button type="button" id="share" class="inv">초대 링크 보내기</button>
+   <div class="hint" id="shareMsg">링크를 받은 사람은 누르기만 하면 바로 쓸 수 있어요. 비용은 이 키의 계정으로 나가요.</div>
+  </div>
+  <button class="save" value="ok">저장</button>
+ </form>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const MODEL='claude-haiku-5-5';
+const LANG={fi:{rec:'fi-FI',to:'ko',tts:'ko-KR',who:'🇫🇮 Suomi'},ko:{rec:'ko-KR',to:'fi',tts:'fi-FI',who:'🇰🇷 한국어'}};
+const NAME={fi:'Finnish',ko:'Korean'};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+let rec=null,mode=null,active=false,committed='',full='',pauseTimer=null;
+const history=[];
+
+function showErr(m){$('err').textContent=m||''}
+function cfgPause(){return +store.get('pause','900')||900}
+
+let chain=Promise.resolve();
+function translate(text,from){
+  $('empty')?.remove();
+  const turn=document.createElement('div');turn.className='turn '+from;
+  const who=document.createElement('div');who.className='who';who.textContent=LANG[from].who;
+  const s=document.createElement('div');s.className='bub src';s.textContent=text;
+  const d=document.createElement('div');d.className='bub dst';
+  const t=document.createElement('span');t.innerHTML='<span class="dots"><i>❄</i><i>❄</i><i>❄</i></span>';
+  d.append(t);turn.append(who,s,d);$('log').append(turn);turn.scrollIntoView({block:'end',behavior:'smooth'});
+  const job=callClaude(text,from).then(out=>{
+    t.textContent=out;
+    const b=document.createElement('button');b.className='say';b.setAttribute('aria-label','다시 듣기');b.innerHTML=SPK;
+    b.onclick=()=>say(out,LANG[from].tts,true);d.append(b);
+    history.push({from,src:text});if(history.length>6)history.shift();
+    turn.scrollIntoView({block:'end',behavior:'smooth'});return out;
+  }).catch(e=>{t.textContent='번역하지 못했어요';showErr(e.message)});
+  chain=chain.then(()=>job).then(out=>{if(out)say(out,LANG[from].tts)});
+}
+
+async function callClaude(text,from){
+  const key=store.get('key','');
+  if(!key){openSettings();throw new Error('설정에서 Claude API 키를 넣어주세요.')}
+  const to=LANG[from].to;
+  const ctx=history.filter(h=>h.from===from).slice(-3).map(h=>h.src).join(' ');
+  const sys=`You are a live simultaneous interpreter between Finnish and Korean. Translate the given ${NAME[from]} speech fragment into natural spoken ${NAME[to]}. `+
+   `The fragment comes from speech recognition and may be an incomplete sentence or contain recognition errors; translate what is there naturally, fixing obvious mis-hearings. `+
+   (to==='ko'?'Use polite 존댓말 (-요/-습니다). ':'')+
+   `Output ONLY the translation, no notes, no quotes.`+(ctx?`\nEarlier context (do not translate): ${ctx}`:'');
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{
+    'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01',
+    'anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:MODEL,max_tokens:400,system:sys,messages:[{role:'user',content:text}]})});
+  if(!r.ok){let m=r.status+'';try{m=(await r.json()).error?.message||m}catch{}throw new Error('API 오류: '+m)}
+  const j=await r.json();showErr('');
+  return (j.content||[]).map(c=>c.text||'').join('').trim();
+}
+
+function say(text,lang,manual){
+  if(!window.speechSynthesis)return;
+  if(!manual&&store.get('speak','0')!=='1')return;
+  if(manual)speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=1.05;speechSynthesis.speak(u);
+}
+
+function flush(){
+  clearTimeout(pauseTimer);
+  const t=full.trim();
+  if(!t.startsWith(committed.trim()))committed='';
+  const fresh=t.slice(committed.trim().length).trim();
+  if(!fresh)return;
+  committed=t;$('live').textContent='';
+  translate(fresh,mode);
+}
+function onResult(e){
+  let txt='';for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript+' ';
+  full=txt;
+  const fresh=full.trim().slice(committed.trim().length).trim();
+  $('live').textContent=fresh;
+  clearTimeout(pauseTimer);
+  if(fresh.length>140){flush();return}
+  pauseTimer=setTimeout(flush,cfgPause());
+}
+function startRec(m){
+  if(!SR){showErr('이 브라우저는 음성 인식을 지원하지 않아요. Safari로 열고 Siri를 켜주세요.');return}
+  if(!store.get('key','')){openSettings();return}
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  mode=m;active=true;committed='';full='';
+  rec=new SR();rec.lang=LANG[m].rec;rec.continuous=true;rec.interimResults=true;
+  rec.onresult=onResult;
+  rec.onerror=ev=>{if(ev.error==='not-allowed'){showErr('마이크 권한을 허용해주세요.');stopRec()}};
+  rec.onend=()=>{flush();if(active){committed='';full='';try{rec.start()}catch{}}};
+  try{rec.start()}catch(e){showErr(e.message)}
+  paint();
+}
+function stopRec(){active=false;try{rec&&rec.stop()}catch{}flush();mode=null;paint()}
+function paint(){
+  for(const [id,m,sub] of [['micFi','fi','→ 한국어'],['micKo','ko','→ Suomi']]){
+    const on=active&&mode===m;$(id).classList.toggle('on',on);
+    $(id==='micFi'?'subFi':'subKo').textContent=on?'듣는 중 · 눌러서 멈춤':sub;
+  }
+}
+function toggle(m){if(active&&mode===m){stopRec();return}
+  if(active){active=false;try{rec.stop()}catch{}flush()}startRec(m)}
+$('micFi').onclick=()=>toggle('fi');
+$('micKo').onclick=()=>toggle('ko');
+$('clear').onclick=()=>{$('log').innerHTML='';history.length=0};
+
+function paintSpeed(v){for(const b of $('speed').children)b.setAttribute('aria-pressed',String(b.dataset.v===String(v)))}
+let speedVal=cfgPause();
+$('speed').onclick=e=>{const b=e.target.closest('button');if(b){speedVal=+b.dataset.v;paintSpeed(speedVal)}};
+function openSettings(){$('key').value=store.get('key','');speedVal=cfgPause();paintSpeed(speedVal);
+  $('speak').checked=store.get('speak','0')==='1';$('set').showModal()}
+$('openSet').onclick=openSettings;
+$('set').addEventListener('close',()=>{store.set('key',$('key').value.trim());
+  store.set('pause',String(speedVal));store.set('speak',$('speak').checked?'1':'0')});
+
+const sn=$('snow');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ for(let i=0;i<26;i++){const f=document.createElement('i');f.textContent=i%3?'•':'❄';
+  f.style.left=Math.random()*100+'%';f.style.fontSize=(i%3?6+Math.random()*6:10+Math.random()*8)+'px';
+  f.style.opacity=.5+Math.random()*.5;f.style.setProperty('--dx',(Math.random()*60-30)+'px');
+  f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*18)+'s';sn.append(f)}}
+// ---------- family invite ----------
+const toast=document.createElement('div');toast.id='toast';document.body.append(toast);
+function showToast(m){toast.textContent=m;toast.style.display='block';clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.style.display='none',3500)}
+const m=location.hash.match(/^#k=(.+)$/);
+if(m){try{const k=decodeURIComponent(m[1]).trim();if(k.startsWith('sk-')){store.set('key',k);showToast('🎄 준비 완료! 바로 사용할 수 있어요')}}catch{}
+  history.replaceState(null,'',location.pathname)}
+$('share').onclick=async()=>{
+  const k=($('invKey').value.trim()||$('key').value.trim()||store.get('key',''));
+  if(!k.startsWith('sk-')){$('shareMsg').textContent='먼저 위에 API 키를 넣어주세요.';return}
+  const url=location.origin+location.pathname+'#k='+encodeURIComponent(k);
+  const text='🎄 핀란드어-한국어 통역 앱이에요! 아래 링크를 Safari로 열고, 공유 버튼 → "홈 화면에 추가"를 누르세요.';
+  try{if(navigator.share){await navigator.share({title:'통역 앱',text,url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+url);$('shareMsg').textContent='링크를 복사했어요. 카톡에 붙여넣어 보내세요.'}
+  catch{$('shareMsg').textContent='공유하지 못했어요. 다시 시도해 주세요.'}
+};
+// no key yet: friendly start instead of jargon
+if(!store.get('key','')){const e=$('empty');if(e){e.querySelector('b').textContent='초대 링크가 필요해요';
+  const bb=e.querySelector('b');while(bb.nextSibling)bb.nextSibling.remove();
+  e.insertAdjacentHTML('beforeend','가족에게 받은 초대 링크를 눌러서 열어주세요.<br>');
+  const b=document.createElement('button');b.className='start';b.textContent='직접 설정하기';b.onclick=openSettings;e.append(b)}}
+}
+</script>
+</body>
+</html>
