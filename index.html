@@ -77,6 +77,9 @@ footer{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;ga
  background:#fff;border-top:2px solid var(--line);border-radius:26px 26px 0 0;box-shadow:0 -6px 20px #9cc3e633}
 .mic{min-height:88px;border:0;border-radius:20px;color:#fff;font-size:20px;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:2px;position:relative;overflow:visible}
+.mic.auto{grid-column:1/-1;min-height:96px;font-size:24px;background:linear-gradient(120deg,#1fa58f,#3f8fe0 55%,#7a6cf0);box-shadow:0 5px 0 #3b4fa8}
+.mic.auto .star{position:absolute;top:-14px;left:14px;width:32px;transform:rotate(-12deg)}
+footer .mic.fi,footer .mic.ko{min-height:66px;font-size:17px}
 .mic small{font-size:14px;opacity:.95}
 .mic.fi{background:var(--red);box-shadow:0 5px 0 var(--redD)}
 .mic.ko{background:var(--pine);box-shadow:0 5px 0 var(--pineD)}
@@ -182,12 +185,15 @@ input:focus{outline:none;border-color:var(--pine)}
    <g transform="translate(196 36)"><rect width="64" height="34" rx="14" fill="#2a9d5c"/><path d="M14 32l0 12 12-12z" fill="#2a9d5c"/><text x="32" y="23" text-anchor="middle" font-family="Jua,sans-serif" font-size="18" fill="#fff">안녕!</text></g>
   </svg>
   <b>메리 크리스마스!</b>
-  말하는 사람의 언어 버튼을 누르고 말하세요.<br>쉼이 생길 때마다 바로 번역돼요.
+  🌍 자동 통역을 누르고 아무 언어로나 말하세요.<br>쉼이 생길 때마다 바로 번역돼요.
  </div>
 </div>
 <div id="live"></div>
 <div id="err"></div>
 <footer>
+ <button class="mic auto" id="micAuto">
+  <svg class="star" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l3.6 8 8.4.8-6.4 5.6 1.9 8.4L15 20.4 7.5 24.8l1.9-8.4L3 10.8l8.4-.8z" fill="#f6b93b" stroke="#d18e0b" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <span class="lbl">🌍 자동 통역</span><span class="wave"><i></i><i></i><i></i><i></i></span><small id="subAuto">어떤 언어든 알아서 감지해요</small></button>
  <button class="mic fi" id="micFi">
   <svg class="hat" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 26C8 10 20 2 32 6c4 2 4 10 2 14L30 26z" fill="#c1121f"/><rect x="0" y="24" width="34" height="9" rx="4.5" fill="#fff"/><circle cx="34" cy="20" r="5" fill="#fff"/></svg>
   <span class="lbl">🇫🇮 Suomi</span><span class="wave"><i></i><i></i><i></i><i></i></span><small id="subFi">→ 한국어</small></button>
@@ -201,7 +207,9 @@ input:focus{outline:none;border-color:var(--pine)}
   <h2>설정 ❄️</h2>
   <label for="key">Claude API 키</label>
   <input id="key" type="password" autocomplete="off" placeholder="sk-ant-...">
-  <div class="hint">이 휴대폰에만 저장돼요.</div>
+  <label for="okey">OpenAI API 키 <span style="font-weight:400">(🌍 자동 통역용)</span></label>
+  <input id="okey" type="password" autocomplete="off" placeholder="sk-...">
+  <div class="hint">두 키 모두 이 휴대폰에만 저장돼요.</div>
   <label>번역 속도</label>
   <div class="seg" id="speed">
    <button type="button" data-v="650">빠르게</button>
@@ -212,7 +220,8 @@ input:focus{outline:none;border-color:var(--pine)}
   <div class="toggle"><label for="speak">번역 자동으로 읽어주기<div class="hint">이어폰을 쓰면 좋아요</div></label><input id="speak" class="sw" type="checkbox"></div>
   <div class="invite">
    <label for="invKey">🎁 가족 초대 링크</label>
-   <input id="invKey" type="password" autocomplete="off" placeholder="가족용 키 (비우면 내 키 사용)">
+   <input id="invKey" type="password" autocomplete="off" placeholder="가족용 Claude 키 (비우면 내 키)">
+   <input id="invOKey" type="password" autocomplete="off" placeholder="가족용 OpenAI 키 (비우면 내 키)" style="margin-top:8px">
    <button type="button" id="share" class="inv">초대 링크 보내기</button>
    <div class="hint" id="shareMsg">링크를 받은 사람은 누르기만 하면 바로 쓸 수 있어요. 비용은 이 키의 계정으로 나가요.</div>
   </div>
@@ -225,50 +234,64 @@ input:focus{outline:none;border-color:var(--pine)}
 const $=id=>document.getElementById(id);
 const store={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 const MODEL='claude-haiku-5-5';
-const LANG={fi:{rec:'fi-FI',to:'ko',tts:'ko-KR',who:'🇫🇮 Suomi'},ko:{rec:'ko-KR',to:'fi',tts:'fi-FI',who:'🇰🇷 한국어'}};
+const STT_MODEL='gpt-transcribe';
+const LANG={fi:{rec:'fi-FI',to:'ko'},ko:{rec:'ko-KR',to:'fi'}};
+const TTS={ko:'ko-KR',fi:'fi-FI'};
 const NAME={fi:'Finnish',ko:'Korean'};
+const WHO={fi:'🇫🇮 Suomi',ko:'🇰🇷 한국어',en:'🇬🇧 English',sv:'🇸🇪 Svenska',ru:'🇷🇺 Русский',et:'🇪🇪 Eesti',de:'🇩🇪 Deutsch',
+  fr:'🇫🇷 Français',es:'🇪🇸 Español',ja:'🇯🇵 日本語',zh:'🇨🇳 中文',uk:'🇺🇦 Українська',ar:'🇸🇦 العربية',vi:'🇻🇳 Tiếng Việt',th:'🇹🇭 ไทย'};
+const who=c=>WHO[c]||('🌐 '+(c||'?').toUpperCase());
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const DOTS='<span class="dots"><i>❄</i><i>❄</i><i>❄</i></span>';
 
 let rec=null,mode=null,active=false,committed='',full='',pauseTimer=null;
 const history=[];
-
 function showErr(m){$('err').textContent=m||''}
 function cfgPause(){return +store.get('pause','900')||900}
 
-let chain=Promise.resolve();
-function translate(text,from){
+// ---------- conversation bubbles ----------
+function makeTurn(side,label,src){
   $('empty')?.remove();
-  const turn=document.createElement('div');turn.className='turn '+from;
-  const who=document.createElement('div');who.className='who';who.textContent=LANG[from].who;
-  const s=document.createElement('div');s.className='bub src';s.textContent=text;
+  const turn=document.createElement('div');turn.className='turn '+side;
+  const w=document.createElement('div');w.className='who';w.textContent=label;
+  const s=document.createElement('div');s.className='bub src';
+  if(src)s.textContent=src;else s.innerHTML=DOTS;
   const d=document.createElement('div');d.className='bub dst';
-  const t=document.createElement('span');t.innerHTML='<span class="dots"><i>❄</i><i>❄</i><i>❄</i></span>';
-  d.append(t);turn.append(who,s,d);$('log').append(turn);turn.scrollIntoView({block:'end',behavior:'smooth'});
-  const job=callClaude(text,from).then(out=>{
-    t.textContent=out;
-    const b=document.createElement('button');b.className='say';b.setAttribute('aria-label','다시 듣기');b.innerHTML=SPK;
-    b.onclick=()=>say(out,LANG[from].tts,true);d.append(b);
-    history.push({from,src:text});if(history.length>6)history.shift();
-    turn.scrollIntoView({block:'end',behavior:'smooth'});return out;
-  }).catch(e=>{t.textContent='번역하지 못했어요';showErr(e.message)});
-  chain=chain.then(()=>job).then(out=>{if(out)say(out,LANG[from].tts)});
+  const t=document.createElement('span');t.innerHTML=DOTS;d.append(t);
+  turn.append(w,s,d);$('log').append(turn);turn.scrollIntoView({block:'end',behavior:'smooth'});
+  return {turn,w,s,d,t};
 }
+function finishTurn(T,out,ttsLang){
+  T.t.textContent=out;
+  const b=document.createElement('button');b.className='say';b.setAttribute('aria-label','다시 듣기');b.innerHTML=SPK;
+  b.onclick=()=>say(out,ttsLang,true);T.d.append(b);
+  T.turn.scrollIntoView({block:'end',behavior:'smooth'});
+}
+let chain=Promise.resolve();          // speak translations in order
 
-async function callClaude(text,from){
-  const key=store.get('key','');
-  if(!key){openSettings();throw new Error('설정에서 Claude API 키를 넣어주세요.')}
+// fixed-language mode (flag buttons)
+function translate(text,from){
+  const T=makeTurn(from,who(from),text);
   const to=LANG[from].to;
-  const ctx=history.filter(h=>h.from===from).slice(-3).map(h=>h.src).join(' ');
+  const ctx=history.slice(-3).join(' ');
   const sys=`You are a live simultaneous interpreter between Finnish and Korean. Translate the given ${NAME[from]} speech fragment into natural spoken ${NAME[to]}. `+
    `The fragment comes from speech recognition and may be an incomplete sentence or contain recognition errors; translate what is there naturally, fixing obvious mis-hearings. `+
-   (to==='ko'?'Use polite 존댓말 (-요/-습니다). ':'')+
-   `Output ONLY the translation, no notes, no quotes.`+(ctx?`\nEarlier context (do not translate): ${ctx}`:'');
+   (to==='ko'?'Use polite 존댓말 (-요/-습니다). ':'')+`Output ONLY the translation, no notes, no quotes.`+(ctx?`\nEarlier context (do not translate): ${ctx}`:'');
+  const job=callClaude(sys,text).then(out=>{finishTurn(T,out,TTS[to]);remember(text);return [out,TTS[to]]})
+    .catch(e=>{T.t.textContent='번역하지 못했어요';showErr(e.message)});
+  chain=chain.then(()=>job).then(r=>{if(r)say(r[0],r[1])});
+}
+function remember(t){history.push(t);if(history.length>6)history.shift()}
+
+async function callClaude(sys,text){
+  const key=store.get('key','');
+  if(!key){openSettings();throw new Error('설정에서 Claude API 키를 넣어주세요.')}
   const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{
     'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01',
     'anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:MODEL,max_tokens:400,system:sys,messages:[{role:'user',content:text}]})});
-  if(!r.ok){let m=r.status+'';try{m=(await r.json()).error?.message||m}catch{}throw new Error('API 오류: '+m)}
+    body:JSON.stringify({model:MODEL,max_tokens:500,system:sys,messages:[{role:'user',content:text}]})});
+  if(!r.ok){let m=r.status+'';try{m=(await r.json()).error?.message||m}catch{}throw new Error('Claude 오류: '+m)}
   const j=await r.json();showErr('');
   return (j.content||[]).map(c=>c.text||'').join('').trim();
 }
@@ -280,6 +303,7 @@ function say(text,lang,manual){
   const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=1.05;speechSynthesis.speak(u);
 }
 
+// ---------- fixed-language speech recognition (Safari built-in) ----------
 function flush(){
   clearTimeout(pauseTimer);
   const t=full.trim();
@@ -299,37 +323,150 @@ function onResult(e){
   pauseTimer=setTimeout(flush,cfgPause());
 }
 function startRec(m){
-  if(!SR){showErr('이 브라우저는 음성 인식을 지원하지 않아요. Safari로 열고 Siri를 켜주세요.');return}
+  if(!SR){showErr('이 브라우저는 음성 인식을 지원하지 않아요. 위의 🌍 자동 통역을 써보세요.');return}
   if(!store.get('key','')){openSettings();return}
   if(window.speechSynthesis)speechSynthesis.cancel();
   mode=m;active=true;committed='';full='';
   rec=new SR();rec.lang=LANG[m].rec;rec.continuous=true;rec.interimResults=true;
   rec.onresult=onResult;
-  rec.onerror=ev=>{if(ev.error==='not-allowed'){showErr('마이크 권한을 허용해주세요.');stopRec()}};
+  rec.onerror=ev=>{
+    const M={'not-allowed':'마이크 또는 음성 인식 권한이 꺼져 있어요. 설정 → Safari(또는 개인정보 보호 → 음성 인식)에서 허용해주세요.',
+      'service-not-allowed':'음성 인식을 쓸 수 없어요. 설정 → Siri에서 Siri를 켜고, 설정 → 일반 → 키보드 → 받아쓰기도 켜주세요. 또는 🌍 자동 통역을 써보세요.',
+      'audio-capture':'마이크를 찾지 못했어요. 다른 앱이 마이크를 쓰고 있는지 확인해주세요.',
+      'network':'음성 인식에 인터넷 연결이 필요해요.',
+      'language-not-supported':'이 휴대폰에서 이 언어 음성 인식을 지원하지 않아요.'};
+    if(ev.error==='no-speech'||ev.error==='aborted')return;
+    showErr((M[ev.error]||'음성 인식 오류')+' ('+ev.error+')');
+    if(ev.error!=='network')stopRec();
+  };
+  rec.onstart=()=>showErr('');
   rec.onend=()=>{flush();if(active){committed='';full='';try{rec.start()}catch{}}};
   try{rec.start()}catch(e){showErr(e.message)}
   paint();
 }
 function stopRec(){active=false;try{rec&&rec.stop()}catch{}flush();mode=null;paint()}
-function paint(){
-  for(const [id,m,sub] of [['micFi','fi','→ 한국어'],['micKo','ko','→ Suomi']]){
-    const on=active&&mode===m;$(id).classList.toggle('on',on);
-    $(id==='micFi'?'subFi':'subKo').textContent=on?'듣는 중 · 눌러서 멈춤':sub;
-  }
+
+// ---------- auto-detect mode: record → OpenAI transcribe → Claude translate ----------
+let au=null,autoOn=false;
+const MT=window.MediaRecorder?['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'':'';
+const JUNK=/^(kiitos( katsomisesta| kun katsoit)?|thank you( for watching)?|thanks for watching|시청해 ?주셔서 감사합니다|구독과 좋아요|mbc 뉴스|\.+|…)[.!。]*$/i;
+
+async function startAuto(){
+  if(!store.get('key','')){openSettings();showErr('설정에서 Claude API 키를 넣어주세요.');return}
+  if(!store.get('okey','')){openSettings();showErr('자동 통역에는 OpenAI API 키가 필요해요. 설정에서 넣어주세요.');return}
+  if(!window.MediaRecorder||!navigator.mediaDevices){showErr('이 브라우저는 녹음을 지원하지 않아요.');return}
+  if(active)stopRec();
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();   // created inside the tap
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){ctx.close();showErr('마이크 권한을 허용해주세요. 설정 → Safari → 마이크');return}
+  try{await ctx.resume()}catch{}
+  const an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);
+  au={stream,ctx,an,buf:new Float32Array(an.fftSize),noise:0.008,seg:null,timer:null};
+  autoOn=true;showErr('');newSeg();
+  au.timer=setInterval(tick,50);paint();
 }
-function toggle(m){if(active&&mode===m){stopRec();return}
+function newSeg(){
+  let r;try{r=new MediaRecorder(au.stream,MT?{mimeType:MT}:undefined)}catch{r=new MediaRecorder(au.stream)}
+  const seg={r,chunks:[],start:performance.now(),speech:0,last:0,had:false,send:false};
+  r.ondataavailable=e=>{if(e.data&&e.data.size)seg.chunks.push(e.data)};
+  r.onstop=()=>{if(seg.send)sendSeg(seg)};
+  r.start();au.seg=seg;
+}
+function cut(send){
+  const s=au.seg;s.send=send;try{s.r.stop()}catch{}
+  if(autoOn)newSeg();
+}
+function tick(){
+  if(!au)return;
+  const {an,buf}=au;an.getFloatTimeDomainData(buf);
+  let sum=0;for(let i=0;i<buf.length;i++)sum+=buf[i]*buf[i];
+  const rms=Math.sqrt(sum/buf.length),now=performance.now(),s=au.seg;
+  if(window.speechSynthesis&&speechSynthesis.speaking){        // don't translate our own voice
+    if(!s.had&&now-s.start>2000)cut(false);return;
+  }
+  const thr=Math.max(0.012,au.noise*2.8);
+  if(rms>thr){s.speech+=50;s.last=now;if(s.speech>=300)s.had=true}
+  else au.noise=au.noise*0.98+rms*0.02;
+  $('live').textContent=s.had?'🎙️ 듣고 있어요…':'';
+  if(s.had&&now-s.last>cfgPause())cut(true);
+  else if(s.had&&now-s.start>15000)cut(true);                   // long speech: keep translating while they talk
+  else if(!s.had&&s.speech===0&&now-s.start>6000)cut(false);    // drop silence
+  else if(!s.had&&now-s.last>1500&&s.speech>0){s.speech=0}      // a short noise, not speech
+}
+function stopAuto(){
+  if(!au)return;autoOn=false;clearInterval(au.timer);
+  const a=au,s=a.seg;s.send=s.had;try{s.r.stop()}catch{}
+  setTimeout(()=>{a.stream.getTracks().forEach(t=>t.stop());try{a.ctx.close()}catch{}},400);
+  au=null;$('live').textContent='';paint();
+}
+
+async function stt(blob){
+  const fd=new FormData();
+  fd.append('file',blob,'speech.'+(/mp4|m4a|aac/.test(blob.type)?'mp4':'webm'));
+  fd.append('model',STT_MODEL);
+  const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',
+    headers:{Authorization:'Bearer '+store.get('okey','')},body:fd});
+  if(!r.ok){let m=r.status+'';try{m=(await r.json()).error?.message||m}catch{}throw new Error('OpenAI 오류: '+m)}
+  const j=await r.json();
+  const code=(j.languages&&j.languages[0]&&(j.languages[0].code||j.languages[0]))||j.language||'';
+  return {text:(j.text||'').trim(),code:String(code).slice(0,2).toLowerCase()};
+}
+
+function sendSeg(seg){
+  const blob=new Blob(seg.chunks,{type:seg.r.mimeType||MT||'audio/mp4'});
+  if(blob.size<1500)return;
+  const T=makeTurn('fi','🌐 듣는 중…','');
+  const job=(async()=>{
+    const {text,code}=await stt(blob);
+    if(!text||JUNK.test(text)){T.turn.remove();return null}
+    T.s.textContent=text;
+    const ctx=history.slice(-3).join(' ');
+    const sys=`You are a live simultaneous interpreter for a Finnish–Korean family conversation.
+Detect the language of the speech transcript${code?` (speech-to-text guessed "${code}")`:''}.
+- Finnish → translate into Korean (polite 존댓말).
+- Korean → translate into Finnish.
+- Any other language → translate into Korean (polite 존댓말).
+The transcript may be an incomplete sentence or contain recognition errors; translate naturally, fixing obvious mis-hearings.
+Reply in exactly two lines: line 1 = the ISO 639-1 code of the source language (e.g. fi, ko, en), line 2 = the translation only, no quotes or notes.`+(ctx?`\nEarlier context (do not translate): ${ctx}`:'');
+    const raw=await callClaude(sys,text);
+    const nl=raw.indexOf('\n');
+    let src=(nl>0?raw.slice(0,nl):code).trim().toLowerCase().replace(/[^a-z]/g,'').slice(0,2)||code;
+    const out=(nl>0?raw.slice(nl+1):raw).trim();
+    const to=src==='fi'?'ko':src==='ko'?'fi':'ko';
+    T.turn.className='turn '+(src==='ko'?'ko':'fi');T.w.textContent=who(src);
+    finishTurn(T,out,TTS[to]);remember(text);
+    return [out,TTS[to]];
+  })().catch(e=>{T.t.textContent='번역하지 못했어요';T.s.textContent='';showErr(e.message)});
+  chain=chain.then(()=>job).then(r=>{if(r)say(r[0],r[1])});
+}
+
+// ---------- buttons ----------
+function paint(){
+  for(const [id,m,sub,subId] of [['micFi','fi','→ 한국어','subFi'],['micKo','ko','→ Suomi','subKo']]){
+    const on=active&&mode===m;$(id).classList.toggle('on',on);$(subId).textContent=on?'듣는 중 · 눌러서 멈춤':sub;
+  }
+  $('micAuto').classList.toggle('on',autoOn);
+  $('subAuto').textContent=autoOn?'듣는 중 · 눌러서 멈춤':'어떤 언어든 알아서 감지해요';
+}
+function toggle(m){
+  if(autoOn)stopAuto();
+  if(active&&mode===m){stopRec();return}
   if(active){active=false;try{rec.stop()}catch{}flush()}startRec(m)}
 $('micFi').onclick=()=>toggle('fi');
 $('micKo').onclick=()=>toggle('ko');
+$('micAuto').onclick=()=>{autoOn?stopAuto():startAuto()};
 $('clear').onclick=()=>{$('log').innerHTML='';history.length=0};
 
+// ---------- settings ----------
 function paintSpeed(v){for(const b of $('speed').children)b.setAttribute('aria-pressed',String(b.dataset.v===String(v)))}
 let speedVal=cfgPause();
 $('speed').onclick=e=>{const b=e.target.closest('button');if(b){speedVal=+b.dataset.v;paintSpeed(speedVal)}};
-function openSettings(){$('key').value=store.get('key','');speedVal=cfgPause();paintSpeed(speedVal);
-  $('speak').checked=store.get('speak','0')==='1';$('set').showModal()}
+function openSettings(){$('key').value=store.get('key','');$('okey').value=store.get('okey','');speedVal=cfgPause();paintSpeed(speedVal);
+  $('speak').checked=store.get('speak','0')==='1';if(!$('set').open)$('set').showModal()}
 $('openSet').onclick=openSettings;
-$('set').addEventListener('close',()=>{store.set('key',$('key').value.trim());
+$('set').addEventListener('close',()=>{store.set('key',$('key').value.trim());store.set('okey',$('okey').value.trim());
   store.set('pause',String(speedVal));store.set('speak',$('speak').checked?'1':'0')});
 
 const sn=$('snow');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -337,19 +474,22 @@ const sn=$('snow');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   f.style.left=Math.random()*100+'%';f.style.fontSize=(i%3?6+Math.random()*6:10+Math.random()*8)+'px';
   f.style.opacity=.5+Math.random()*.5;f.style.setProperty('--dx',(Math.random()*60-30)+'px');
   f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*18)+'s';sn.append(f)}}
+
 // ---------- family invite ----------
 const toast=document.createElement('div');toast.id='toast';document.body.append(toast);
 function showToast(m){toast.textContent=m;toast.style.display='block';clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.style.display='none',3500)}
-const m=location.hash.match(/^#k=(.+)$/);
-// keep #k= in the URL on purpose: "Add to Home Screen" saves this URL, and the home-screen app has its own storage
-if(m){try{const k=decodeURIComponent(m[1]).trim();if(k.startsWith('sk-')&&store.get('key','')!==k){store.set('key',k);
-  showToast(window.navigator.standalone?'🎄 준비 완료! 바로 사용할 수 있어요':'🎄 준비 완료! 이제 공유 → "홈 화면에 추가"를 눌러주세요')}}catch{}}
+// keep the keys in the URL on purpose: "Add to Home Screen" saves this URL, and the home-screen app has its own storage
+try{const hp=new URLSearchParams(location.hash.slice(1));const k=(hp.get('k')||'').trim(),o=(hp.get('o')||'').trim();let ch=false;
+  if(k.startsWith('sk-')&&store.get('key','')!==k){store.set('key',k);ch=true}
+  if(o.startsWith('sk-')&&store.get('okey','')!==o){store.set('okey',o);ch=true}
+  if(ch)showToast(window.navigator.standalone?'🎄 준비 완료! 바로 사용할 수 있어요':'🎄 준비 완료! 이제 공유 → "홈 화면에 추가"를 눌러주세요')}catch{}
 $('share').onclick=async()=>{
   const k=($('invKey').value.trim()||$('key').value.trim()||store.get('key',''));
-  if(!k.startsWith('sk-')){$('shareMsg').textContent='먼저 위에 API 키를 넣어주세요.';return}
-  const url=location.origin+location.pathname+'#k='+encodeURIComponent(k);
+  const o=($('invOKey').value.trim()||$('okey').value.trim()||store.get('okey',''));
+  if(!k.startsWith('sk-')){$('shareMsg').textContent='먼저 위에 Claude API 키를 넣어주세요.';return}
+  const url=location.origin+location.pathname+'#k='+encodeURIComponent(k)+(o.startsWith('sk-')?'&o='+encodeURIComponent(o):'');
   const text='🎄 핀란드어-한국어 번역기 앱이에요!\n① 아래 링크를 길게 눌러 "Safari로 열기"\n② ⋯ → 공유 → "홈 화면에 추가" → 추가\n③ 홈 화면의 "번역기" 아이콘으로 사용하세요';
-  try{if(navigator.share){await navigator.share({title:'통역 앱',text,url});return}}catch(e){if(e.name==='AbortError')return}
+  try{if(navigator.share){await navigator.share({title:'번역기',text,url});return}}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n'+url);$('shareMsg').textContent='링크를 복사했어요. 카톡에 붙여넣어 보내세요.'}
   catch{$('shareMsg').textContent='공유하지 못했어요. 다시 시도해 주세요.'}
 };
