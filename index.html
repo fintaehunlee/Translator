@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="통역">
+<meta name="apple-mobile-web-app-title" content="번역기">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#dff0ff">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEVElEQVR42u3dPW4UMRiHccfaUyCatNCmQaLlFtAgcSoEDcdIi0RDS50GcQ6KoChis5uZ2fHX698jKnY8YM+z/9fj+dirV1/eJ+ApsiEAOUAOkAPkADlADpAD5AA5QA6AHOH4+fKOHJAcWB8bhcKDHCCH2QY5iEIOFI8NctCFHDwgB8ghNu7qJAo5cJKDIQg2k1i4k5vf15JjJJYcsJr/kOTo0Y9yJyOr/JMcE0XI2t2SYxY/NuyQHFP4sW1XzeYcvz5+6/nAvP76IcYU5BLDrmq+gqFzIXoWZZsfF2ZPJTkG1aIrRdb6cXlVOtBiVUc6KTcpwLWVMGYE7lGDshJ+ECtHSJM5R2aGPtaTY57gDd/TbLz0t4Ycs5lRrddnJhw3v6/v/5S4B8DyeRp3cf2xEyWu1WWxMVzfT0XFmQhpKcfMZlQegWcP/46KKCtplHsHVx31hy0vmXZksdF/eGwLg8sjRHIEv6vjkuZZbDiZlxwgB8iB3uUw4Yg9JpID5AA5QA6QA+RA8vKWtOxO7lVng63aJo8mlD6nP3OD/7M7b9V2lOdsxy4r5wexz0/NOXp5KOjUNq3akgNoKsfyr+bxlq3akgMgB8gBciCQHMsXmo63bNWWHEAHciz5ap7aplVbcvTiR5+fJhfeKhfmYFdlwyygdSFH8i45ZQXkADlADpADIAfqyOGOmNhj4tch//Hnzdtd9nNb5r/37tM1OYYUogK3n+/qi3KgxXDci1JBkR1+b2WsRfShtahcbrLAGJrH5abTX2rqPzziaVEhQrLAECFl5ej55H4GMwr5kWMv/sxjRgk/smrCjxpyWE1Prq0M4cecsbFveOSQV55mNmNHP7Irk0iVf648tVscExtpp5Wx7OYGtEmO+hEiNnYMj1zt/igpktwJtqTKeFSOHA1mM7cOaRp5+bzcK4KL3tyQ5lvwyG7vRoSyQgsPNTFjVjm2TTiYITmYYc5BC3KMa8aLH9/T1iX5Vm0nkqOVGf8dnsd/+eyhatU2yJxj4Wy0KzM6/3SiCWnD63NLjsGpbVq1nUgO00+nsj2asfyrebxlq7azyCEzZj+VfXI2SgtlRWCQgxnkiGfG8oWm4y1btY0z53iYcAgMyRHzNR6ntmnVNo4c/WfG+WPQ56cpwENNaainy4Ndld38XJM3GO/8ZW3V1qsmQQ6QA+QAOUAOkCN5/7cxkRwgB8gBcph2jP+qSUgO4RFzHCQHJpNDeOwyAtno6LuyAnJMHx479jobKf2dt6zM48fuPc1GTR/T5Hef349dyJejl1M/K8l65LmVaBFSQfTDzMtEgypSLf8O1pjTOL/VUrksehyyzbgP4aLl85FcrKwUOVr60fnZEzmcXZMjih81Kws5lBhyKDHkmMGPapWFHEoMOZQYckziR53KQg4lhhxKDDnmiZAKlYUcIoQc/CDHVCWmdGUhhwghBz/IAXKAHCAHyAFygBwgB8gBkAPkADlQkr9bD/8vlHnxyQAAAABJRU5ErkJggg==">
@@ -106,6 +106,13 @@ input:focus{outline:none;border-color:var(--pine)}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0003}
 .sw:checked{background:var(--pine)}.sw:checked::after{left:23px}
 .save{width:100%;margin-top:20px;min-height:54px;border:0;background:var(--red);box-shadow:0 4px 0 var(--redD);color:#fff;font-size:19px}
+.invite{margin-top:18px;padding:14px;border-radius:18px;background:#fff6e0;border:2px dashed var(--gold)}
+.invite label{margin-top:0;color:#8a5a00}
+.invite input{background:#fff}
+.inv{width:100%;margin-top:10px;min-height:48px;border:0;background:var(--gold);box-shadow:0 4px 0 var(--goldD);color:#4a3000;font-size:17px}
+#toast{position:fixed;left:50%;top:calc(20px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:var(--pine);color:#fff;
+ font-family:Jua,sans-serif;font-size:18px;padding:12px 20px;border-radius:18px;box-shadow:0 4px 0 var(--pineD);display:none;text-align:center}
+.start{margin-top:16px;border:0;background:var(--red);box-shadow:0 4px 0 var(--redD);color:#fff;font-size:17px;min-height:48px}
 .hint{font-size:13px;color:var(--mute);margin-top:6px;font-family:"Gowun Dodum",sans-serif}
 </style>
 </head>
@@ -203,6 +210,12 @@ input:focus{outline:none;border-color:var(--pine)}
   </div>
   <div class="hint">빠를수록 일찍 번역되고, 문장 단위는 덜 끊겨요.</div>
   <div class="toggle"><label for="speak">번역 자동으로 읽어주기<div class="hint">이어폰을 쓰면 좋아요</div></label><input id="speak" class="sw" type="checkbox"></div>
+  <div class="invite">
+   <label for="invKey">🎁 가족 초대 링크</label>
+   <input id="invKey" type="password" autocomplete="off" placeholder="가족용 키 (비우면 내 키 사용)">
+   <button type="button" id="share" class="inv">초대 링크 보내기</button>
+   <div class="hint" id="shareMsg">링크를 받은 사람은 누르기만 하면 바로 쓸 수 있어요. 비용은 이 키의 계정으로 나가요.</div>
+  </div>
   <button class="save" value="ok">저장</button>
  </form>
 </dialog>
@@ -324,7 +337,27 @@ const sn=$('snow');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   f.style.left=Math.random()*100+'%';f.style.fontSize=(i%3?6+Math.random()*6:10+Math.random()*8)+'px';
   f.style.opacity=.5+Math.random()*.5;f.style.setProperty('--dx',(Math.random()*60-30)+'px');
   f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*18)+'s';sn.append(f)}}
-if(!store.get('key',''))setTimeout(openSettings,300);
+// ---------- family invite ----------
+const toast=document.createElement('div');toast.id='toast';document.body.append(toast);
+function showToast(m){toast.textContent=m;toast.style.display='block';clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.style.display='none',3500)}
+const m=location.hash.match(/^#k=(.+)$/);
+// keep #k= in the URL on purpose: "Add to Home Screen" saves this URL, and the home-screen app has its own storage
+if(m){try{const k=decodeURIComponent(m[1]).trim();if(k.startsWith('sk-')&&store.get('key','')!==k){store.set('key',k);
+  showToast(window.navigator.standalone?'🎄 준비 완료! 바로 사용할 수 있어요':'🎄 준비 완료! 이제 공유 → "홈 화면에 추가"를 눌러주세요')}}catch{}}
+$('share').onclick=async()=>{
+  const k=($('invKey').value.trim()||$('key').value.trim()||store.get('key',''));
+  if(!k.startsWith('sk-')){$('shareMsg').textContent='먼저 위에 API 키를 넣어주세요.';return}
+  const url=location.origin+location.pathname+'#k='+encodeURIComponent(k);
+  const text='🎄 핀란드어-한국어 번역기 앱이에요!\n① 아래 링크를 길게 눌러 "Safari로 열기"\n② ⋯ → 공유 → "홈 화면에 추가" → 추가\n③ 홈 화면의 "번역기" 아이콘으로 사용하세요';
+  try{if(navigator.share){await navigator.share({title:'통역 앱',text,url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+url);$('shareMsg').textContent='링크를 복사했어요. 카톡에 붙여넣어 보내세요.'}
+  catch{$('shareMsg').textContent='공유하지 못했어요. 다시 시도해 주세요.'}
+};
+// no key yet: friendly start instead of jargon
+if(!store.get('key','')){const e=$('empty');if(e){e.querySelector('b').textContent='초대 링크가 필요해요';
+  const bb=e.querySelector('b');while(bb.nextSibling)bb.nextSibling.remove();
+  e.insertAdjacentHTML('beforeend','가족에게 받은 초대 링크를 눌러서 열어주세요.<br>');
+  const b=document.createElement('button');b.className='start';b.textContent='직접 설정하기';b.onclick=openSettings;e.append(b)}}
 }
 </script>
 </body>
